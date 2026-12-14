@@ -246,3 +246,112 @@ p {
 .social-links a:hover {
     color: var(--burgundy);
 }
+
+
+
+
+/* =========================
+   ABOUT PAGE
+   ========================= */
+
+/* Active Navigation Link */
+.nav-links a.active {
+    color: var(--burgundy);
+}
+
+/* My Journey Section */
+.journey {
+    padding: 4rem 0;
+}
+
+/* My Journey Heading */
+.journey h1 {
+    font-size: clamp(3.5rem, 6vw, 6rem);
+    letter-spacing: -0.05em;
+    margin-bottom: 3rem;
+}
+
+/* Timeline Container */
+.timeline {
+    position: relative;
+    margin-left: 0.5rem;
+}
+
+/* Vertical Timeline */
+.timeline::before {
+    content: "";
+    position: absolute;
+    top: 0.65rem;
+    bottom: 0;
+    left: 0;
+    width: 1px;
+    background-color: var(--burgundy);
+}
+
+/* Individual Timeline Entry */
+.timeline-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    align-items: center;
+    gap: 4rem;
+    padding-left: 3rem;
+    padding-bottom: 5rem;
+}
+
+/* Timeline Images */
+.timeline-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 2px;
+}
+
+/* Timeline Circle */
+.timeline-marker {
+    position: absolute;
+    top: 0.4rem;
+    left: 0;
+    transform: translateX(-50%);
+    width: 0.9rem;
+    height: 0.9rem;
+    border: 1.5px solid var(--burgundy);
+    border-radius: 50%;
+    background-color: var(--ivory);
+}
+
+/* Timeline Date */
+.timeline-date {
+    font-family: var(--heading-font);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--burgundy);
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    line-height: 1.5;
+    margin-bottom: 0.5rem;
+    font-variant-numeric: lining-nums;
+}
+
+/* Timeline Heading */
+.timeline-content h2 {
+    font-size: 2.75rem;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.4rem;
+}
+
+/* Timeline Location */
+.timeline-location {
+    font-family: var(--body-font);
+    font-size: 1rem;
+    color: var(--gray);
+    letter-spacing: 0.03em;
+    margin-bottom: 1.25rem;
+}
+
+/* Timeline Description */
+.timeline-description {
+    font-size: 1.15rem;
+    line-height: 1.65;
+    max-width: 42rem;
+}
