@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" stroke="#800020" stroke-width="1.5" fill="#FAF7F2" stroke-linecap="round" stroke-linejoin="round"><title>Oscilloscope displaying two cycles of a sine wave</title>
+<g transform="matrix(1 .075 -.045 1 87 88)">
+<g id="guides" opacity=".46" stroke-dasharray="6 6">
+<path d="M-42 23l176 -96M0 -40v80" stroke-width="0.75" fill="none"/>
+<path d="M-42 304l176 -96M0 241v80" stroke-width="0.75" fill="none"/>
+<path d="M432 23l176 -96M474 -40v80" stroke-width="0.75" fill="none"/>
+<path d="M432 304l176 -96M474 241v80" stroke-width="0.75" fill="none"/>
+</g><g id="housing">
+<path d="M24 274v26h33l33 -18v-23Z"/>
+<path d="M57 300v-22" stroke-width="1.5" fill="none"/>
+<path d="M410 274v26h33l33 -18v-23Z"/>
+<path d="M443 300v-22" stroke-width="1.5" fill="none"/>
+<path d="M10 2L102 -48Q106 -50 116 -50H544Q566 -50 566 -28V209Q566 224 554 230L465 278Z"/>
+<path d="M465 3L556 -47" stroke-width="1.5" fill="none"/>
+<path d="M497 42l47 -25m-47 25v3l47 -25v-3" stroke-width="1.2" fill="none"/>
+<path d="M497 55l47 -25m-47 25v3l47 -25v-3" stroke-width="1.2" fill="none"/>
+<path d="M497 68l47 -25m-47 25v3l47 -25v-3" stroke-width="1.2" fill="none"/>
+<path d="M497 81l47 -25m-47 25v3l47 -25v-3" stroke-width="1.2" fill="none"/>
+<path d="M497 94l47 -25m-47 25v3l47 -25v-3" stroke-width="1.2" fill="none"/>
+<path d="M497 107l47 -25m-47 25v3l47 -25v-3" stroke-width="1.2" fill="none"/>
+<path d="M497 120l47 -25m-47 25v3l47 -25v-3" stroke-width="1.2" fill="none"/>
+<path d="M497 133l47 -25m-47 25v3l47 -25v-3" stroke-width="1.2" fill="none"/>
+<path d="M497 146l47 -25m-47 25v3l47 -25v-3" stroke-width="1.2" fill="none"/>
+<path d="M497 159l47 -25m-47 25v3l47 -25v-3" stroke-width="1.2" fill="none"/>
+<path d="M497 172l47 -25m-47 25v3l47 -25v-3" stroke-width="1.2" fill="none"/>
+<path d="M497 185l47 -25m-47 25v3l47 -25v-3" stroke-width="1.2" fill="none"/>
+<path d="M497 198l47 -25m-47 25v3l47 -25v-3" stroke-width="1.2" fill="none"/>
+<path d="M497 211l47 -25m-47 25v3l47 -25v-3" stroke-width="1.2" fill="none"/>
+<rect x="0" y="0" width="474" height="281" rx="19"/>
+<rect x="13" y="13" width="448" height="255" rx="11"/>
+<path d="M309 13V268" stroke-width="1.5" fill="none"/>
+</g><g id="display">
+<rect x="25" y="26" width="272" height="192" rx="7"/>
+<rect x="34" y="35" width="254" height="174" rx="4"/>
+<g stroke-dasharray="3 4" opacity=".55">
+<path d="M59.4 35v174" stroke-width="0.85" fill="none"/>
+<path d="M84.8 35v174" stroke-width="0.85" fill="none"/>
+<path d="M110.2 35v174" stroke-width="0.85" fill="none"/>
+<path d="M135.6 35v174" stroke-width="0.85" fill="none"/>
+<path d="M161 35v174" stroke-width="0.85" fill="none"/>
+<path d="M186.4 35v174" stroke-width="0.85" fill="none"/>
+<path d="M211.8 35v174" stroke-width="0.85" fill="none"/>
+<path d="M237.2 35v174" stroke-width="0.85" fill="none"/>
+<path d="M262.6 35v174" stroke-width="0.85" fill="none"/>
+<path d="M34 56.75h254" stroke-width="0.85" fill="none"/>
+<path d="M34 78.5h254" stroke-width="0.85" fill="none"/>
+<path d="M34 100.25h254" stroke-width="0.85" fill="none"/>
+<path d="M34 122h254" stroke-width="0.85" fill="none"/>
+<path d="M34 143.75h254" stroke-width="0.85" fill="none"/>
+<path d="M34 165.5h254" stroke-width="0.85" fill="none"/>
+<path d="M34 187.25h254" stroke-width="0.85" fill="none"/>
+</g><path id="waveform" fill="none" stroke-width="2.3" d="M34 122c21 -64 42 -64 63.5 0 c21 64 42 64 63.5 0 c21 -64 42 -64 63.5 0 c21 64 42 64 63.5 0"/></g><g id="controls">
+<rect x="37" y="234" width="30" height="12" rx="4"/>
+<rect x="91" y="234" width="30" height="12" rx="4"/>
+<rect x="145" y="234" width="30" height="12" rx="4"/>
+<rect x="199" y="234" width="30" height="12" rx="4"/>
+<rect x="253" y="234" width="30" height="12" rx="4"/>
+<rect x="323" y="34" width="23" height="11" rx="3"/>
+<rect x="357" y="34" width="23" height="11" rx="3"/>
+<rect x="323" y="59" width="23" height="11" rx="3"/>
+<rect x="357" y="59" width="23" height="11" rx="3"/>
+<rect x="323" y="87" width="23" height="11" rx="3"/>
+<rect x="357" y="87" width="23" height="11" rx="3"/>
+<rect x="374" y="121" width="21" height="10" rx="3"/>
+<rect x="374" y="150" width="21" height="10" rx="3"/>
+<rect x="374" y="179" width="21" height="10" rx="3"/>
+<circle cx="424" cy="63" r="23"/>
+<circle cx="419" cy="66" r="23"/>
+<path d="M419 43v8.05" stroke-width="2" fill="none"/>
+<circle cx="346" cy="131" r="15"/>
+<circle cx="341" cy="134" r="15"/>
+<path d="M341 119v5.25" stroke-width="2" fill="none"/>
+<circle cx="346" cy="177" r="15"/>
+<circle cx="341" cy="180" r="15"/>
+<path d="M341 165v5.25" stroke-width="2" fill="none"/>
+<circle cx="430" cy="131" r="15"/>
+<circle cx="425" cy="134" r="15"/>
+<path d="M425 119v5.25" stroke-width="2" fill="none"/>
+<circle cx="430" cy="177" r="15"/>
+<circle cx="425" cy="180" r="15"/>
+<path d="M425 165v5.25" stroke-width="2" fill="none"/>
+<path d="M320 206h130" stroke-width="1" fill="none"/>
+<circle cx="340" cy="236" r="15"/>
+<circle cx="336" cy="238" r="12"/>
+<circle cx="336" cy="238" r="8"/>
+<circle cx="336" cy="238" r="2"/>
+<circle cx="388" cy="236" r="15"/>
+<circle cx="384" cy="238" r="12"/>
+<circle cx="384" cy="238" r="8"/>
+<circle cx="384" cy="238" r="2"/>
+<circle cx="436" cy="236" r="15"/>
+<circle cx="432" cy="238" r="12"/>
+<circle cx="432" cy="238" r="8"/>
+<circle cx="432" cy="238" r="2"/>
+</g></g></svg>

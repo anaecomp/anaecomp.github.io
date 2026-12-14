@@ -1,0 +1,199 @@
+/* Global Design Variables */
+:root {
+
+    /* Colors */
+    --ivory: #FAF7F2;
+    --black: #1B1B1B;
+    --burgundy: #800020;
+    --dusty-rose: #C9A6A6;
+    --gray: #6B6865;
+
+    /* Typography */
+    --heading-font: 'Cormorant Garamond', serif;
+    --body-font: 'DM Sans', sans-serif;
+}
+
+/* Reset Default Browser Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Global Website Styling */
+body {
+    background-color: var(--ivory);
+    color: var(--black);
+    font-family: var(--body-font);
+    line-height: 1.6;
+}
+
+/* Heading Typography */
+h1, h2, h3 {
+    font-family: var(--heading-font);
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+h1 {
+    font-size: 7rem;
+    letter-spacing: -0.05em;
+}
+
+h2 {
+    font-size: 3rem;
+}
+
+h3 {
+    font-size: 2rem;
+}
+
+/* Paragraph Typography */
+p {
+    font-size: 1.25rem;
+}
+
+/* Burgundy Accent */
+.accent {
+    color: var(--burgundy);
+}
+
+/* Page Layout */
+.container {
+    width: 92%;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+/* Navigation Bar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(27, 27, 27, 0.4);
+}
+
+/* Personal Monogram */
+.logo {
+    font-family: var(--heading-font);
+    font-size: 3rem;
+    font-weight: 500;
+    font-style: italic;
+    letter-spacing: -0.18em;
+    line-height: 1;
+    color: var(--burgundy);
+    text-decoration: none;
+}
+
+/* Navigation Links */
+.nav-links {
+    display: flex;
+    gap: 2.5rem;
+}
+
+.nav-links a {
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--black);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+/* Navigation Hover Effect */
+.nav-links a:hover {
+    color: var(--burgundy);
+}
+
+/* Hero Section */
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 3rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid rgba(27, 27, 27, 0.4);
+}
+
+/* Hero Label */
+.hero-label {
+    font-family: var(--heading-font);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--burgundy);
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    margin-top: 1.25rem;
+    margin-bottom: 0.75rem;
+}
+
+/* Hero Name */
+.hero h1 {
+    font-size: clamp(3.5rem, 7.5vw, 7rem);
+}
+
+/* Hero Introduction */
+.hero-description {
+    font-size: 1.35rem;
+    line-height: 1.5;
+    max-width: 34rem;
+    margin-top: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Explore My Work Link */
+.hero-link {
+    display: inline-block;
+    font-family: var(--heading-font);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--burgundy);
+    text-decoration: none;
+    border-bottom: 1px solid var(--burgundy);
+    padding-bottom: 0.2rem;
+}
+
+/* Hero Illustration Container */
+.hero-illustration {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Engineering Illustrations */
+.illustration {
+    display: block;
+    width: 100%;
+    aspect-ratio: 720 / 460;
+}
+
+/* Illustration Fade Effect */
+.fade-out {
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+/* SVG Dimensions */
+.illustration svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* SVG Drawing Animation */
+@keyframes drawLine {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* Transmission Tower Construction Animation */
+@keyframes buildTower {
+    from {
+        clip-path: inset(100% 0 0 0) fill-box;
+    }
+
+    to {
+        clip-path: inset(0% 0 0 0) fill-box;
+    }
+}
