@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ana Compton | PinePulse</title>
+    <meta name="description" content="PinePulse by Ana Compton. A 555 timer and bidirectional counter animate ten LEDs on a Christmas tree PCB.">
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Page-specific styles. The shared stylesheet still supplies the site theme. -->
+    <style>
+        /* Defaults also allow the page to be previewed on its own. */
+        :where(body) {
+            margin: 0;
+            background: var(--ivory, #faf7f2);
+            color: var(--black, #1b1b1b);
+            font: 1rem/1.6 var(--body-font, 'DM Sans', sans-serif);
+        }
+        :where(.container) { width: 92%; max-width: 1600px; margin: auto; }
+        :where(.navbar, .footer-content, .nav-links, .social-links) {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+        :where(.navbar, .footer-content) { justify-content: space-between; padding: 1rem 0; }
+        :where(.navbar) { border-bottom: 1px solid #1b1b1b66; }
+        :where(.footer-content) { border-top: 1px solid #1b1b1b66; }
+        :where(header a, footer a) { text-decoration: none; color: inherit; }
+        :where(.logo) { font: italic 3rem/1 Georgia, serif; letter-spacing: -.18em; color: #800020; }
+
+        .pine {
+            --wine: var(--burgundy, #800020);
+            --rule: 1px solid rgba(27, 27, 27, .35);
+            --space: clamp(3rem, 5vw, 5rem);
+            --serif: var(--heading-font, 'Cormorant Garamond', Georgia, serif);
+            overflow-wrap: anywhere;
+        }
+        .pine :is(h1, h2, h3, p, figure, dl, dd, ol) { margin: 0; }
+        .pine :is(h1, h2, h3) { font: 500 2.5rem/1.07 var(--serif); letter-spacing: -.04em; }
+        .pine h1 { font-size: clamp(4rem, 8vw, 7rem); }
+        .pine h2 { font-size: clamp(2.65rem, 5vw, 5rem); }
+        .pine h3 { font-size: clamp(2rem, 3vw, 2.75rem); }
+        .pine p { font-size: 1.15rem; line-height: 1.7; max-width: 58ch; }
+        .pine p + p, .pine h3 + p { margin-top: 1rem; }
+        .pine .accent, .pine a { color: var(--wine); }
+        .pine a { text-underline-offset: .32em; text-decoration-thickness: 1px; }
+        .pine a:hover { color: var(--black, #1b1b1b); }
+        .pine .return { display: inline-block; color: var(--gray, #6b6865); text-decoration: none; margin: 2.5rem 0; }
+        .pine .return:hover { color: var(--wine); }
+        .pine :is(.eyebrow, dt) {
+            font: 600 1.08rem/1.45 var(--serif);
+            text-transform: uppercase;
+            letter-spacing: .15em;
+            color: var(--wine);
+        }
+
+        /* Introduction and project details */
+        .pine .intro, .pine .pair {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: var(--space);
+        }
+        .pine .intro {
+            grid-template-columns: 3fr 2fr;
+            align-items: start;
+            padding-bottom: var(--space);
+        }
+        .pine .eyebrow { margin: 1rem 0 1.5rem; }
+        .pine .lead { font-size: clamp(1.15rem, 1.55vw, 1.4rem); max-width: 49ch; }
+        .pine .links { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin-top: 1.75rem; }
+        .pine .facts {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1.5fr 1.5fr;
+            gap: 2rem;
+            border-top: var(--rule);
+            padding: 2.25rem 0;
+        }
+        .pine dd { margin-top: .5rem; font-size: 1.05rem; }
+
+        .pine figure img { display: block; width: 100%; height: auto; border-radius: 2px; }
+        .pine figure { min-width: 0; }
+        .pine .intro figure, .pine .bench { width: min(100%, 26rem); justify-self: center; }
+        .pine figcaption { font-size: .93rem; color: #635d58; margin-top: .8rem; }
+        .pine .detail { margin-top: 2rem; }
+        .pine .sequence { margin-top: 1.25rem; }
+        .pine .diagram { align-self: center; }
+        .pine .chapter h2 { margin-bottom: 2rem; }
+        .pine .pair h3 + p { margin-top: 1rem; }
+        .pine .intro { align-items: center; }
+        .pine .return { margin-bottom: 2rem; }
+
+        /* Design walkthrough and two-touch interaction */
+        .pine .chapter { padding: var(--space) 0; border-top: var(--rule); }
+        .pine .chapter > h2 { margin-bottom: clamp(2rem, 4vw, 4rem); }
+        .pine .pair + .pair { margin-top: var(--space); }
+        .pine .flip figure { order: -1; }
+        .pine .top { align-items: start; }
+        .pine .sequence { padding: 0; list-style: none; }
+        .pine .sequence li { display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; }
+        .pine .sequence li + li { border-top: var(--rule); padding-top: 1.5rem; margin-top: 1.5rem; }
+        .pine .number { color: var(--wine); font: 500 2.5rem/1 var(--serif); }
+        .pine .sequence h3 { font-size: 2rem; }
+        .pine .sequence p { margin-top: .5rem; font-size: 1.05rem; }
+        .pine .resources { border-top: var(--rule); padding: 2rem 0 3rem; }
+        .pine .resources .links { margin-top: 1rem; }
+
+        @media (max-width: 900px) {
+            .pine .facts { grid-template-columns: 1fr 1fr; }
+            .pine .intro, .pine .pair { grid-template-columns: 1fr; gap: 2rem; }
+            .pine .intro figure { width: min(100%, 28rem); justify-self: center; }
+            .pine .flip figure { order: initial; }
+            .pine p { max-width: 65ch; }
+        }
+        @media (max-width: 540px) {
+            .pine .facts { grid-template-columns: 1fr; gap: 1.25rem; }
+            .navbar, .footer-content { flex-wrap: wrap; gap: .75rem; }
+            .nav-links, .social-links { gap: .9rem; }
+            .nav-links a, .copyright { font-size: .85rem; }
+            .pine .return { margin: 1.75rem 0; }
+            .pine .sequence li { grid-template-columns: 2.25rem 1fr; gap: .75rem; }
+        }
+        .pine .kicker {font:600 .8rem/1.6 var(--body-font, sans-serif);color:var(--wine);letter-spacing:.16em;text-transform:uppercase;margin-bottom:.85rem}
+        .pine .chapter h2 {font-size:clamp(2.4rem,4.2vw,4.5rem);margin-bottom:1.4rem}
+        .pine .chapter p {font-size:clamp(1.03rem,1.3vw,1.17rem)}
+        .pine .pair {gap:clamp(2rem,5vw,6rem)}
+        .pine figure img {max-height:26rem;object-fit:contain}
+        .pine figure a {display:block}
+        .pine .bench-row figure {width:min(100%,23rem);justify-self:center}
+        .pine .threshold {display:grid;grid-template-columns:repeat(2,1fr);background:#f2e8e5;margin-top:2.5rem;padding:clamp(1.3rem,3vw,3rem);gap:2rem}
+        .pine .threshold strong {font:500 clamp(2.35rem,4vw,4.5rem)/1.15 var(--serif);display:block;color:var(--wine)}
+        .pine .threshold div+div {border-left:var(--rule);padding-left:2rem}
+        .pine .gallery {margin-top:2.5rem;align-items:end}
+        .pine .gallery img {height:clamp(14rem,24vw,21rem)}
+        .pine .results h3 {margin-bottom:1rem}
+        .pine .results p::first-letter { text-transform:uppercase; }
+        @media(max-width:540px){.pine .threshold{grid-template-columns:1fr;gap:1rem}.pine .threshold div+div{border:0;border-top:var(--rule);padding:1rem 0 0}}
+        .pine .intro figure {max-width:20rem}
+        .pine .intro h1 {font-size:clamp(3.3rem,8vw,7rem)}
+        .pine figcaption {text-align:center}
+        .pine .strip {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.75rem;margin-top:2rem}
+        .pine .strip img {height:clamp(12rem,25vw,23rem)}
+        .pine .waves {display:grid;gap:1.75rem;margin-top:2rem}
+        .pine .waves img {max-height:none}
+        .pine .waves figcaption {text-align:left}
+        .pine .threshold {margin:2rem 0}
+        .pine .closing {margin-top:2.5rem;padding-left:1.5rem;border-left:2px solid var(--wine);font:500 clamp(1.6rem,2.5vw,2.3rem)/1.25 var(--serif);max-width:52ch}
+        @media(max-width:720px){.pine .strip{grid-template-columns:1fr}.pine .strip img{height:19rem}}
+        .pine .stage {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;gap:clamp(2rem,5vw,6rem);margin-top:3rem}
+        .pine .stage + .stage {border-top:1px solid #1b1b1b30;padding-top:3rem}
+        .pine .stage img {max-height:21rem}
+        .pine .stage h3 {font-size:clamp(1.9rem,3vw,2.6rem)}
+        .pine .stage .kicker {margin-bottom:.5rem}
+        .pine .traces {
+            margin-top: 2rem;
+        }
+        .pine details {border-top:var(--rule);padding:1rem 0}
+        .pine summary {color:var(--wine);cursor:pointer;font-weight:500}
+        .pine details figure {margin:1rem 0}
+        .pine details img {max-height:none}
+        .pine .probe {display:grid;grid-template-columns:repeat(3,1fr);margin:2.2rem 0;background:#f2e8e5;padding:2rem;gap:1.4rem}
+        .pine .probe strong {
+            display: block;
+            color: var(--wine);
+            font-family: var(--body-font);
+            font-size: clamp(2.5rem, 4.5vw, 4.5rem);
+            font-weight: 500;
+            font-variant-numeric: lining-nums tabular-nums;
+            letter-spacing: -0.04em;
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+        }
+        .pine .probe div+div {border-left:var(--rule);padding-left:1.4rem}
+        .pine .probe span {display:block;font-size:1rem}
+        .pine .finish {border-top:2px solid var(--wine)}
+        .pine .finish h2 {max-width:15ch}
+        .pine .finish .links a {background:var(--wine);color:white;text-decoration:none;padding:.85rem 1.2rem}
+        .pine .finish .links a:hover {background:#571024}
+        .pine .chapter .wide {max-width:75ch}
+        @media(max-width:800px){
+            .pine .stage,.pine .probe {grid-template-columns:1fr}
+            .pine .probe div+div {border-left:0;padding-left:0;border-top:var(--rule);padding-top:1rem}
+            .pine .stage {gap:1.5rem}
+        }
+    .pine .plan img {height:13rem}.pine .finish figure img {height:22rem}</style>
+</head>
+
+<body>
+    <header class="container">
+        <nav class="navbar" aria-label="Main">
+            <a href="index.html" class="logo" aria-label="Ana Compton home">AC</a>
+            <div class="nav-links">
+                <a href="index.html#projects">Projects</a>
+                <a href="about.html">About</a>
+                <a href="documents/AnaCompton_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container pine">
+        <a href="index.html#projects" class="return">← All Projects</a>
+
+<section class="intro">
+    <div>
+        <h1>PinePulse<span class="accent">.</span></h1>
+        <p class="eyebrow">Bidirectional LED Christmas Tree</p>
+        <p class="lead">Inspired by the classic LED chaser circuit, PinePulse is a modified version that creates a festive lighting display on a Christmas tree shape. The perfect holiday gift.</p>
+        <p> Using an NE555 timer and C4017 counter, the original design from "ElecCircuit.com" produces an LED sequence that repeats once the end is reached. By
+            introducing a bidirectional counter and D flip-flop for direction control, the PinePulse enhances the orginal by producing both forward and reverse lighting sequences.</p>
+        <div class="links"><a href="https://youtube.com/shorts/wsp0bbZfaWY" target="_blank" rel="noopener">View PinePulse Demo↗</a></div>
+    </div>
+    <figure>
+            <a href="images/pinepulse/tree.jpeg" target="_blank" rel="noopener"><img src="images/pinepulse/tree.jpeg" alt="Assembled tree-shaped PCB with a blue LED illuminated"></a>
+            <figcaption>Fig. 23 · Final product</figcaption>
+        </figure>
+</section>
+<dl class="facts" aria-label="Project details">
+    <div><dt>Timeline</dt><dd>Fall 2026</dd></div>
+    <div><dt>Project Type</dt><dd>Analog & Digital Circuit Design</dd></div>
+    <div><dt>Hardware</dt><dd>NE555 (Timer), CD4013B (D Flip-Flop), CD4029B (Bidirectional Counter), CD4028B (Decoder), LEDs</dd></div>
+    <div><dt>Design Tools</dt><dd>LTspice, Altium Designer</dd></div>
+</dl>
+
+<section class="chapter">
+    <div class="kicker">01 &nbsp; / &nbsp; LTspice</div><h2>Simulating the Sequence<span class="accent">.</span></h2>
+    <div class="pair plan"><p class="wide">To streamline the counting operation, a single CD4029B bidirectional counter was utilized. The direction was controlled by a D flip-flop, in a feedback loop at the endpoints of the sequences.
+        The four-bit output of the counter is then decoded by the CD4028B decoder to drive the LEDs. </p><figure>
+            <a href="images/pinepulse/concept.jpeg" target="_blank" rel="noopener"><img src="images/pinepulse/concept.jpeg" alt="Sketch of the zigzag path from base to star" loading="lazy"></a>
+            <figcaption>Quick Sketch of Bidirectional Lighting Path</figcaption>
+        </figure></div>
+
+    <div class="stage">
+        <div>
+            <h3>Clock Timing</h3>
+            <p>The NE555 timer provided a continuous clock. In LTspice, the output remained high for approximately 43 µs and low for 12 µs. Each 55 µs period advanced the sequence by one position.</p>
+        </div>
+        <figure>
+            <a href="images/pinepulse/clock.png" target="_blank" rel="noopener"><img src="images/pinepulse/clock.png" alt="LTspice clock trace with a full period marked between two falling edges" loading="lazy"></a>
+            <figcaption>NE555 output · 55 µs per cycle, approximately 18.2 kHz</figcaption>
+        </figure>
+    </div>
+    <div class="stage">
+        <div>
+            <h3>Direction Control</h3>
+            <p>The first and last decoder outputs were connected to the set and reset inputs of the CD4013B flip-flop. The Q output changes state when the counter reaches either endpoint, zero or nine, causing the counting direction to reverse.</p>
+        </div>
+        <figure>
+            <a href="images/pinepulse/direction.png" target="_blank" rel="noopener"><img src="images/pinepulse/direction.png" alt="Clock pulses and flip-flop output plotted together, with reversals marked at counts zero and nine" loading="lazy"></a>
+            <figcaption>The clock continues while the direction signal changes at each endpoint.</figcaption>
+        </figure>
+    </div>
+    <div class="stage">
+        <div>
+            <h3>LED Output</h3>
+            <p>The CD4028B decoder converts the four-bit count into ten individual outputs, each connected to an LED.</p>
+            <p>The key transitions were 8 → 9 → 8 at the star and 1 → 0 → 1 at the base.</p>
+        </div>
+        <figure>
+            <a href="images/pinepulse/sequence.png" target="_blank" rel="noopener"><img src="images/pinepulse/sequence.png" alt="LTspice traces of individual LED current pulses" loading="lazy"></a>
+            <figcaption>Simulated LED currents · One output conducts at a time.</figcaption>
+        </figure>
+    </div>
+    <div class="traces">
+        <details><summary>Inspect the four counter bits</summary><figure>
+            <a href="images/pinepulse/counter.png" target="_blank" rel="noopener"><img src="images/pinepulse/counter.png" alt="Four binary counter outputs plotted against time" loading="lazy"></a>
+            <figcaption>CD4029B · A is the least significant bit and D is the most significant.</figcaption>
+        </figure></details>
+        <details><summary>Inspect forward and reverse counter outputs · 0 to 9, then 9 to 0 </summary><figure>
+            <a href="images/pinepulse/count-down.png" target="_blank" rel="noopener"><img src="images/pinepulse/count-down.png" alt="Sequential pulses on decoder outputs nine through zero" loading="lazy"></a>
+            <figcaption>CD4028B · Ascending, then descending output pulses</figcaption>
+        </figure></details>
+    </div>
+</section>
+
+<section class="chapter">
+    <div class="pair flip bench-row">
+        <div>
+            <div class="kicker">02 &nbsp; / &nbsp; Breadboard testing</div><h2>Setting the Pace<span class="accent">.</span></h2>
+            <p>On the breadboard, an oscilloscope confirmed the 55 µs period at pin 3 of the timer. The count was correct, but the individual steps were too fast to follow by eye.</p>
+            <p>Using the NE555 datasheet, the timing resistors were changed to 10 kΩ and 330 kΩ and the capacitor to 2.2 µF. The calculated period increased to <strong>1.02 seconds per LED</strong>, making the zigzag pattern visible.</p>
+            <div class="links"><a href="https://youtu.be/PqCjuNOdpHI" target="_blank" rel="noopener">View Breadboard Prototype Demo ↗</a></div>
+        </div>
+        <figure>
+            <a href="images/pinepulse/prototype.jpeg" target="_blank" rel="noopener"><img src="images/pinepulse/prototype.jpeg" alt="Annotated breadboard photograph showing the four integrated circuits and LED connections" loading="lazy"></a>
+            <figcaption>Breadboard Prototype</figcaption>
+        </figure>
+    </div>
+</section>
+
+<section class="chapter">
+    <div class="kicker">03 &nbsp; / &nbsp; Altium Designer</div><h2>From Schematic to PCB<span class="accent">.</span></h2>
+    <div class="stage">
+        <div>
+            <h3>Schematic</h3>
+            <p>The Altium schematic carried over the breadboard circuit and added connections for a 5V bench supply. Through-hole components simplified hand soldering and inspection.</p>
+        </div>
+        <figure>
+            <a href="images/pinepulse/schematic.png" target="_blank" rel="noopener"><img src="images/pinepulse/schematic.png" alt="Altium schematic of the timer, direction logic, counter, decoder and LED circuits" loading="lazy"></a>
+            <figcaption>Schematic Capture · Endpoint connections close the feedback loop.</figcaption>
+        </figure>
+    </div>
+    <div class="stage">
+        <div>
+            <h3>Component Placement</h3>
+            <p>The tree outline was first drawn on the silkscreen layer and then retraced to establish the board boundary. Placing the LEDs in count order across the branches fixed the path of the light and constrained the routes available to each decoder output.</p>
+        </div>
+        <figure>
+            <a href="images/pinepulse/model.png" target="_blank" rel="noopener"><img src="images/pinepulse/model.png" alt="Tree-shaped board model with the LED positions fixed across the branches" loading="lazy"></a>
+            <figcaption>Component Placement · 3D Model in Altium</figcaption>
+        </figure>
+    </div>
+    <div class="stage">
+        <div>
+            <h3>Routing &amp; Fabrication</h3>
+            <p>Dedicated power and ground planes allowed supply connections to pass through vias to their respective layers. That left more room to route the ten LED signals within the irregular board outline.</p>
+            <p>The layout passed the manufacturer’s design rule check with zero violations. Gerber and NC drill files were reviewed before fabrication.</p>
+        </div>
+        <figure>
+            <a href="images/pinepulse/routing.png" target="_blank" rel="noopener"><img src="images/pinepulse/routing.png" alt="Altium layout showing copper traces within the tree outline" loading="lazy"></a>
+            <figcaption>Routed Board · Signal traces follow the available space between components.</figcaption>
+        </figure>
+    </div>
+    <div class="traces"><details><summary>View the manufactured board before soldering</summary><figure>
+            <a href="images/pinepulse/bare-board.jpeg" target="_blank" rel="noopener"><img src="images/pinepulse/bare-board.jpeg" alt="Unpopulated Christmas tree PCB" loading="lazy"></a>
+            <figcaption>Fabricated PCB · Before component assembly</figcaption>
+        </figure></details></div>
+</section>
+
+<section class="chapter">
+    <div class="kicker">04 &nbsp; / &nbsp; Multimeter testing</div><h2>Checking the Decoder Under Load<span class="accent">.</span></h2>
+    <p class="wide">The assembled board could count in either direction, but the sequence did not reverse reliably. Outputs D0 and D9 each supplied an LED while signaling the flip-flop to change direction.</p>
+    <div class="probe">
+        <div><strong>≈ 2.3 V</strong><span>Active output with the LED connected</span></div>
+        <div><strong>3.5 V</strong><span>Minimum guaranteed logic high at a 5V supply</span></div>
+        <div><strong>≈ 5V</strong><span>Active output with the LED removed</span></div>
+    </div>
+    <div class="pair top">
+        <div>
+            <h3>Measure the Output</h3>
+            <p>The multimeter showed enough voltage to illuminate an LED, yet the same output fell 1.2V short of a guaranteed logic high at the flip-flop.</p>
+        </div>
+        <div>
+            <h3>Isolate the Load</h3>
+            <p>The LEDs at D0 and D9 were temporarily removed, leaving the direction-control connections intact. The output voltages returned to approximately 5V and the counter reversed automatically, confirming excessive loading at the decoder outputs.</p>
+            <div class="links"><a href="https://youtube.com/shorts/lbCWXYcxkdw" target="_blank" rel="noopener">View Endpoint Test ↗</a></div>
+        </div>
+    </div>
+</section>
+
+<section class="chapter finish">
+    <div class="pair">
+        <div>
+            <div class="kicker">05 &nbsp; / &nbsp; Final product</div><h2>From Base to Star and Back<span class="accent">.</span></h2>
+            <p>To retain the LEDs while reducing the load, the red and yellow LED series resistances were increased to <strong>4.7 kΩ</strong>. The affected LEDs were slightly dimmer.</p>
+            <p>With all ten LEDs installed, the light traveled up the tree to the star and back to the base. The counter reversed automatically at both endpoints, repeating the full sequence without a microcontroller.</p>
+            <div class="links"><a href="https://youtube.com/shorts/wsp0bbZfaWY" target="_blank" rel="noopener">View PinePulse Demo ↗</a></div>
+        </div>
+        <figure>
+            <a href="images/pinepulse/tree.jpeg" target="_blank" rel="noopener"><img src="images/pinepulse/tree.jpeg" alt="A blue LED illuminated on the assembled tree" loading="lazy"></a>
+            <figcaption>Final Assembly</figcaption>
+        </figure>
+    </div>
+</section>
+<section class="resources">
+    <h2 class="eyebrow">Project Resources</h2>
+    <div class="links">
+        <a href="documents/Compton_555TimerProject_FinalReport.pdf" download>Technical Report (PDF) ↓</a>
+        <a href="https://www.eleccircuit.com/led-chaser-circuit/" target="_blank" rel="noopener">Original LED Chaser from "ElecCirc.com" ↗</a>
+        <a href="index.html#projects">← All Projects</a>
+    </div>
+</section>
+    </main>
+
+    <footer class="container">
+        <div class="footer-content">
+            <p class="copyright">© 2026 Ana Compton</p>
+            <div class="social-links">
+                <a href="mailto:anaecomp@gmail.com" aria-label="Email">
+                    <i class="fa-regular fa-envelope"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/anaecompton" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+                <a href="https://github.com/anaecomp" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                    <i class="fa-brands fa-github"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ana Compton | SipLock</title>
+    <meta name="description" content="How Ana Compton used one fingerprint sensor to control two servos in a six-week embedded systems project at the University of Pittsburgh.">
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Page-specific styles. The shared stylesheet still supplies the site theme. -->
+    <style>
+        /* Defaults also allow the page to be previewed on its own. */
+        :where(body) {
+            margin: 0;
+            background: var(--ivory, #faf7f2);
+            color: var(--black, #1b1b1b);
+            font: 1rem/1.6 var(--body-font, 'DM Sans', sans-serif);
+        }
+        :where(.container) { width: 92%; max-width: 1600px; margin: auto; }
+        :where(.navbar, .footer-content, .nav-links, .social-links) {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+        :where(.navbar, .footer-content) { justify-content: space-between; padding: 1rem 0; }
+        :where(.navbar) { border-bottom: 1px solid #1b1b1b66; }
+        :where(.footer-content) { border-top: 1px solid #1b1b1b66; }
+        :where(header a, footer a) { text-decoration: none; color: inherit; }
+        :where(.logo) { font: italic 3rem/1 Georgia, serif; letter-spacing: -.18em; color: #800020; }
+
+        .sip {
+            --wine: var(--burgundy, #800020);
+            --rule: 1px solid rgba(27, 27, 27, .35);
+            --space: clamp(3rem, 5vw, 5rem);
+            --serif: var(--heading-font, 'Cormorant Garamond', Georgia, serif);
+            overflow-wrap: anywhere;
+        }
+        .sip :is(h1, h2, h3, p, figure, dl, dd, ol) { margin: 0; }
+        .sip :is(h1, h2, h3) { font: 500 2.5rem/1.07 var(--serif); letter-spacing: -.04em; }
+        .sip h1 { font-size: clamp(4rem, 8vw, 7rem); }
+        .sip h2 { font-size: clamp(2.65rem, 5vw, 5rem); }
+        .sip h3 { font-size: clamp(2rem, 3vw, 2.75rem); }
+        .sip p { font-size: 1.15rem; line-height: 1.7; max-width: 58ch; }
+        .sip p + p, .sip h3 + p { margin-top: 1rem; }
+        .sip .accent, .sip a { color: var(--wine); }
+        .sip a { text-underline-offset: .32em; text-decoration-thickness: 1px; }
+        .sip a:hover { color: var(--black, #1b1b1b); }
+        .sip .return { display: inline-block; color: var(--gray, #6b6865); text-decoration: none; margin: 2.5rem 0; }
+        .sip .return:hover { color: var(--wine); }
+        .sip :is(.eyebrow, dt) {
+            font: 600 1.08rem/1.45 var(--serif);
+            text-transform: uppercase;
+            letter-spacing: .15em;
+            color: var(--wine);
+        }
+
+        /* Introduction and project details */
+        .sip .intro, .sip .pair {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: var(--space);
+        }
+        .sip .intro {
+            grid-template-columns: 3fr 2fr;
+            align-items: start;
+            padding-bottom: var(--space);
+        }
+        .sip .eyebrow { margin: 1rem 0 1.5rem; }
+        .sip .lead { font-size: clamp(1.15rem, 1.55vw, 1.4rem); max-width: 49ch; }
+        .sip .links { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin-top: 1.75rem; }
+        .sip .facts {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1.5fr 1.5fr;
+            gap: 2rem;
+            border-top: var(--rule);
+            padding: 2.25rem 0;
+        }
+        .sip dd { margin-top: .5rem; font-size: 1.05rem; }
+
+        .sip figure img { display: block; width: 100%; height: auto; border-radius: 2px; }
+        .sip figure { min-width: 0; }
+        .sip .intro figure, .sip .bench { width: min(100%, 26rem); justify-self: center; }
+        .sip figcaption { font-size: .93rem; color: #635d58; margin-top: .8rem; }
+        .sip .detail { margin-top: 2rem; }
+        .sip .sequence { margin-top: 1.25rem; }
+        .sip .diagram { align-self: center; }
+        .sip .chapter h2 { margin-bottom: 2rem; }
+        .sip .pair h3 + p { margin-top: 1rem; }
+        .sip .intro { align-items: center; }
+        .sip .return { margin-bottom: 2rem; }
+
+        /* Design walkthrough and two-touch interaction */
+        .sip .chapter { padding: var(--space) 0; border-top: var(--rule); }
+        .sip .chapter > h2 { margin-bottom: clamp(2rem, 4vw, 4rem); }
+        .sip .pair + .pair { margin-top: var(--space); }
+        .sip .flip figure { order: -1; }
+        .sip .top { align-items: start; }
+        .sip .sequence { padding: 0; list-style: none; }
+        .sip .sequence li { display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; }
+        .sip .sequence li + li { border-top: var(--rule); padding-top: 1.5rem; margin-top: 1.5rem; }
+        .sip .number { color: var(--wine); font: 500 2.5rem/1 var(--serif); }
+        .sip .sequence h3 { font-size: 2rem; }
+        .sip .sequence p { margin-top: .5rem; font-size: 1.05rem; }
+        .sip .resources { border-top: var(--rule); padding: 2rem 0 3rem; }
+        .sip .resources .links { margin-top: 1rem; }
+
+        @media (max-width: 900px) {
+            .sip .facts { grid-template-columns: 1fr 1fr; }
+            .sip .intro, .sip .pair { grid-template-columns: 1fr; gap: 2rem; }
+            .sip .intro figure { width: min(100%, 28rem); justify-self: center; }
+            .sip .flip figure { order: initial; }
+            .sip p { max-width: 65ch; }
+        }
+        @media (max-width: 540px) {
+            .sip .facts { grid-template-columns: 1fr; gap: 1.25rem; }
+            .navbar, .footer-content { flex-wrap: wrap; gap: .75rem; }
+            .nav-links, .social-links { gap: .9rem; }
+            .nav-links a, .copyright { font-size: .85rem; }
+            .sip .return { margin: 1.75rem 0; }
+            .sip .sequence li { grid-template-columns: 2.25rem 1fr; gap: .75rem; }
+        }
+        .sip .kicker {font:600 .8rem/1.6 var(--body-font, sans-serif);color:var(--wine);letter-spacing:.16em;text-transform:uppercase;margin-bottom:.85rem}
+        .sip .chapter h2 {font-size:clamp(2.4rem,4.2vw,4.5rem);margin-bottom:1.4rem}
+        .sip .chapter p {font-size:clamp(1.03rem,1.3vw,1.17rem)}
+        .sip .pair {gap:clamp(2rem,5vw,6rem)}
+        .sip figure img {max-height:26rem;object-fit:contain}
+        .sip figure a {display:block}
+        .sip .bench-row figure {width:min(100%,23rem);justify-self:center}
+        .sip .threshold {display:grid;grid-template-columns:repeat(2,1fr);background:#f2e8e5;margin-top:2.5rem;padding:clamp(1.3rem,3vw,3rem);gap:2rem}
+        .sip .threshold strong {font:500 clamp(2.35rem,4vw,4.5rem)/1.15 var(--serif);display:block;color:var(--wine)}
+        .sip .threshold div+div {border-left:var(--rule);padding-left:2rem}
+        .sip .gallery {margin-top:2.5rem;align-items:end}
+        .sip .gallery img {height:clamp(14rem,24vw,21rem)}
+        .sip .results h3 {margin-bottom:1rem}
+        .sip .results p::first-letter { text-transform:uppercase; }
+        @media(max-width:540px){.sip .threshold{grid-template-columns:1fr;gap:1rem}.sip .threshold div+div{border:0;border-top:var(--rule);padding:1rem 0 0}}
+    </style>
+</head>
+
+<body>
+    <header class="container">
+        <nav class="navbar" aria-label="Main">
+            <a href="index.html" class="logo" aria-label="Ana Compton home">AC</a>
+            <div class="nav-links">
+                <a href="index.html#projects">Projects</a>
+                <a href="about.html">About</a>
+                <a href="documents/AnaCompton_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container sip">
+        <a href="index.html#projects" class="return">← All Projects</a>
+
+<section class="intro">
+    <div>
+        <h1>SipLock<span class="accent">.</span></h1>
+        <p class="eyebrow">Biometric Drink Protection</p>
+        <p class="lead">The objective of this project was to develop a personalized drink protection device that would mitigate the risk of drink spiking through the implementation of biometric authentication.</p>
+        <p>Throughout the six-week development period, the initial concept of SipLock evolved into an embedded system incorporating fingerprint recognition, wireless communication, a locally hosted webpage, electromechanical components, and a custom 3D-printed enclosure.</p>
+        <div class="links"><a href="https://youtu.be/pvUKU4fFkVw" target="_blank" rel="noopener">Prototype demonstration ↗</a></div>
+    </div>
+    <figure><a href="images/siplock/photo.jpeg" target="_blank" rel="noopener"><img src="images/siplock/photo.jpeg" alt="Black SipLock cup with a pink lid and front fingerprint sensor"></a><figcaption>Assembled Prototype</figcaption></figure>
+</section>Final 
+        <dl class="facts" aria-label="Project details">
+            <div>
+                <dt>Timeline</dt>
+                <dd>Fall 2026</dd>
+            </div>
+            <div>
+                <dt>Project Type</dt>
+                <dd>Embedded Systems & Software Development</dd>
+            </div>
+            <div>
+                <dt>Hardware</dt>
+                <dd>XIAO ESP32-C3, Capacitive Fingerprint Sensor, Micro Servos, LED</dd>
+            </div>
+            <div>
+                <dt>Software &amp; Design Tools</dt>
+                <dd>C++, JavaScript, HTML, CSS, Arduino IDE, Fusion 360</dd>
+            </div>
+        </dl>
+
+
+<section class="chapter">
+    <div class="pair bench-row">
+        <div>
+            <div class="kicker">01 &nbsp; / &nbsp; Prototyping</div><h2>Preliminary Verification<span class="accent">.</span></h2>
+            <p>Preliminary verification of the SipLock design consisted of a software simulation of the enrollment sequence, breadboard prototyping, and dimensional verification of the enclosure prior to manufacturing.</p>
+            <p>The sensor generated a temporary template from each scan, merged the three templates into one enrollment template, and saved the result to a numbered slot in the sensor’s flash memory. Verification was then tested by capturing a new scan and comparing the resulting temporary template with the template stored in the enrolled slot.</p>
+        </div>
+        <figure><a href="images/siplock/bench.jpeg" target="_blank" rel="noopener"><img src="images/siplock/bench.jpeg" alt="Breadboard with ESP32-C3, fingerprint sensor and servo"></a><figcaption>Fig. 5A · Breadboard prototype</figcaption></figure>
+    </div>
+</section>
+<section class="chapter">
+    <div class="pair flip">
+        <div>
+            <div class="kicker">02 &nbsp; / &nbsp; Web interface</div><h2>User Profiles<span class="accent">.</span></h2>
+            <p>In addition to enrolling a fingerprint, a username is now entered and associated with the corresponding fingerprint storage slot. This allows enrolled individuals to be distinguished by name without requiring knowledge of the slot number assigned during enrollment.</p>
+            <p>Furthermore, the ability to designate a single profile as active was introduced so that multiple fingerprints could remain enrolled while restricting operation of the SipLock to a single individual at any given time.</p>
+        </div>
+        <figure><a href="images/siplock/web.png" target="_blank" rel="noopener"><img src="images/siplock/web.png" alt="SipLock webpage with Profiles and Reset controls and drink and refill instructions"></a><figcaption>Fig. 6 · SipLock welcome screen</figcaption></figure>
+    </div>
+</section>
+<section class="chapter">
+    <div class="pair">
+        <div>
+            <div class="kicker">03 &nbsp; / &nbsp; Firmware</div><h2>Two-Touch Authentication<span class="accent">.</span></h2>
+            <p>Under normal finger detection conditions, the IRQ signal transitions HIGH upon placement of a finger on the capacitive sensing surface and LOW upon removal. Fingerprint verification caused the IRQ signal to drop prematurely, resulting in inaccurate touch duration measurements.</p>
+            <p>To address this limitation, request identification and fingerprint verification were separated into a two-touch sequence. Following successful verification, the previously recorded touch duration is used to determine which servo to actuate.</p>
+            <div class="links"><a href="https://youtube.com/shorts/cGQ5MD8BgB0" target="_blank" rel="noopener">Two-touch demonstration ↗</a></div>
+        </div>
+        <figure><a href="images/siplock/diagram.png" target="_blank" rel="noopener"><img src="images/siplock/diagram.png" alt="Fingerprint sensor connected to the ESP32-C3 with outputs to two servos and an indicator LED"></a><figcaption>Fig. 8 · Hardware block diagram</figcaption></figure>
+    </div>
+    <div class="threshold">
+        <div><strong>&lt; 3 seconds</strong>Drink access · Shutter</div>
+        <div><strong>≥ 3 seconds</strong>Refill access · Lid lock</div>
+    </div>
+</section>
+<section class="chapter">
+    <div class="kicker">04 &nbsp; / &nbsp; Enclosure</div><h2>Lid Locking Mechanism<span class="accent">.</span></h2>
+    <div class="pair top">
+        <p>The rotational motion of the servo arm was utilized to translate a locking pin into and out of a corresponding opening in the lid. Upon engagement of the locking pin, an upward force applied to the lid would be resisted by the pin and the surrounding enclosure material.</p>
+        <p>Given that the direction of the applied force was perpendicular to the direction of travel of the locking pin, the mechanical load associated with an attempt to remove the lid could be transferred to the supporting structure of the enclosure, minimizing the torque required of the servo motor to maintain the locked position.</p>
+    </div>
+    <div class="pair gallery">
+        <figure><a href="images/siplock/layout.png" target="_blank" rel="noopener"><img src="images/siplock/layout.png" alt="Top view of servos on opposite sides of the liquid reservoir"></a><figcaption>Fig. 11 · Servo motor placement</figcaption></figure>
+        <figure><a href="images/siplock/pin.png" target="_blank" rel="noopener"><img src="images/siplock/pin.png" alt="Section view showing the horizontal locking pin engaging the lid"></a><figcaption>Fig. 13 · Lid lock cross-section</figcaption></figure>
+    </div>
+</section>
+<section class="chapter results">
+    <div class="kicker">05 &nbsp; / &nbsp; Final prototype</div><h2>Testing &amp; Results<span class="accent">.</span></h2>
+    <div class="pair top">
+        <div><h3>Electronic Access Control</h3><p>Fingerprint enrollment, user selection, fingerprint verification, and independent operation of the two servo motors were successfully demonstrated. Servo actuation was permitted exclusively for the active user. Upon an unsuccessful verification attempt, the indicator LED blinked following the second touch, and the serial monitor indicated a fingerprint mismatch.</p></div>
+        <div><h3>Mechanical Integration</h3><p>the hot glue used during assembly failed to sufficiently adhere to the servo arms, preventing the rotational motion of the motors from being transferred to the intended mechanisms.</p></div>
+    </div>
+</section>
+        <section class="resources">
+            <h2 class="eyebrow">Project Resources</h2>
+            <div class="links">
+                <!-- Place the report in the same documents folder as the résumé. -->
+                <a href="documents/Compton_Final_Report.pdf" target="_blank" rel="noopener">Full technical report ↗</a>
+                <a href="https://youtube.com/playlist?list=PLFdCeW1z3W48&amp;si=C9Uj05ljTZhI8HWN" target="_blank" rel="noopener">All demonstrations ↗</a>
+                <a href="index.html#projects">← All Projects</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="container">
+        <div class="footer-content">
+            <p class="copyright">© 2026 Ana Compton</p>
+            <div class="social-links">
+                <a href="mailto:anaecomp@gmail.com" aria-label="Email">
+                    <i class="fa-regular fa-envelope"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/anaecompton" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+                <a href="https://github.com/anaecomp" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                    <i class="fa-brands fa-github"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
