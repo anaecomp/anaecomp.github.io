@@ -193,9 +193,12 @@
         <div>
             <div class="kicker">01 &nbsp; / &nbsp; Prototyping</div><h2>Preliminary Verification<span class="accent">.</span></h2>
             <p>Preliminary verification of the SipLock design consisted of a software simulation of the enrollment sequence, breadboard prototyping, and dimensional verification of the enclosure prior to manufacturing.</p>
-            <p>The sensor generated a temporary template from each scan, merged the three templates into one enrollment template, and saved the result to a numbered slot in the sensor’s flash memory. Verification was then tested by capturing a new scan and comparing the resulting temporary template with the template stored in the enrolled slot.</p>
+            <p>The sensor generated a temporary template from each scan, merged the three templates into one enrollment template, and saved the result to a numbered slot in the sensor’s flash memory. Verification was then tested by capturing a new scan and comparing the resulting temporary template with the template stored in the enrolled slot. 
+                Live prompting was observed on the enrollment webpage, and the serial monitor indicated successful enrollment and verification of the fingerprint.
+            </p>
+            <p>For the breadboard prototype, an enrolled fingerprint was used to test the actuation of a single servo motor prior to introducting additional functionality.</p>
         </div>
-        <figure><a href="images/siplock/bench.jpeg" target="_blank" rel="noopener"><img src="images/siplock/bench.jpeg" alt="Breadboard with ESP32-C3, fingerprint sensor and servo"></a><figcaption>Fig. 5A · Breadboard prototype</figcaption></figure>
+        <figure><a href="images/siplock/bench.jpeg" target="_blank" rel="noopener"><img src="images/siplock/bench.jpeg" alt="Breadboard with ESP32-C3, fingerprint sensor and servo"></a><figcaption>Breadboard Prototype</figcaption></figure>
     </div>
 </section>
 <section class="chapter">
