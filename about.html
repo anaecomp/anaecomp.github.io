@@ -16,6 +16,105 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Horizontal journey. Without JavaScript the original entries stay visible. */
+        .journey { --ink:var(--burgundy,#800020); --paper:var(--ivory,#faf7f2); }
+        .journey .timeline[hidden], .journey [hidden] { display:none; }
+        .journey .journey-bar, .journey .story-nav, .journey .story-top {
+            display:flex; align-items:center; justify-content:space-between; gap:1rem;
+        }
+        .journey .journey-bar {margin-bottom:1.6rem}
+        .journey .journey-bar h2 {
+            font-size:clamp(3.1rem,6vw,6rem); letter-spacing:-.05em;
+        }
+        .journey button {font:inherit; color:inherit; cursor:pointer; border:0; background:none;}
+        .journey button:disabled {opacity:.32; cursor:default}
+        .journey button:focus-visible {outline:2px solid var(--ink);outline-offset:3px}
+        .journey .rail-arrows {display:flex; gap:.65rem}
+        .journey .round {
+            border:1px solid #80002055; color:var(--ink); width:44px; height:44px;
+            border-radius:50%; font:1.45rem/1 Arial,sans-serif;
+        }
+        .journey .round:hover:enabled {color:var(--paper); background:var(--ink)}
+        .journey .rail {
+            display:flex; overflow-x:auto; scroll-snap-type:x mandatory;
+            overscroll-behavior-x:contain; scrollbar-width:thin; scrollbar-color:#c9a6a6 transparent;
+            padding:6px 0 1.25rem; --columns:5;
+        }
+        .journey .stop {
+            position:relative; flex:0 0 calc(100% / var(--columns)); min-width:0;
+            text-align:left; display:flex; flex-direction:column; padding:0 1rem .65rem .5rem;
+            scroll-snap-align:start; overflow-wrap:anywhere;
+        }
+        .journey .stop:focus-visible {outline-offset:-2px}
+        .journey .stop::before {
+            content:""; position:absolute; top:3rem; height:1px; background:#80002080;
+            left:0; right:0;
+        }
+        .journey .stop:first-child::before {left:1rem}
+        .journey .stop:last-child::before {right:auto;width:1rem}
+        .journey .stop::after {
+            content:"";position:absolute;top:3rem;left:1rem;transform:translate(-50%,-50%);
+            width:.78rem;height:.78rem;border-radius:50%;border:1.5px solid var(--ink);
+            background:var(--paper);
+        }
+        .journey .stop:is(:hover,:focus-visible,[aria-current])::after {
+            background:var(--ink); box-shadow:0 0 0 5px #80002012;
+        }
+        .journey .stop:is(:hover,:focus-visible,[aria-current]) .stop-name {color:var(--ink)}
+        .journey .stop-date, .journey .story-count {
+            font:600 .82rem/1.4 var(--body-font, sans-serif);letter-spacing:.1em;text-transform:uppercase;
+            color:var(--ink);font-variant-numeric:lining-nums;
+        }
+        .journey .stop-date {height:4.35rem;padding-top:.3rem}
+        .journey .stop-name {font:600 clamp(1.45rem,1.95vw,2rem)/1.1 var(--heading-font,serif);letter-spacing:-.025em}
+        .journey .stop-place {color:var(--gray,#6b6865);font-size:.92rem;line-height:1.45;margin-top:.7rem}
+        .journey .story {
+            margin:auto; width:min(69rem,93vw); max-width:95vw; max-height:90vh; max-height:90dvh;
+            background:var(--paper);color:var(--black,#1b1b1b);border:0; padding:0;
+            box-shadow:0 20px 80px #18080a42; border-radius:4px;
+        }
+        .journey .story[open] {display:flex;flex-direction:column}
+        .journey .story::backdrop {background:rgba(25,15,18,.58)}
+        body:has(.story[open]) {overflow:hidden}
+        .journey .story-top,.journey .story-nav {padding:.9rem clamp(1.2rem,3vw,2.8rem);flex:none}
+        .journey .story-nav {border-top:1px solid #1b1b1b33;color:var(--ink)}
+        .journey .story-nav button {padding:.5rem 0}
+        .journey .story-body {overflow:auto;overscroll-behavior:contain;padding:1rem clamp(1.2rem,3vw,2.8rem) 2.25rem}
+        .journey .story-body article {display:grid;grid-template-columns:minmax(0,1fr);gap:2rem;align-items:start}
+        .journey .story-body article.with-photo {grid-template-columns:1.35fr 1fr}
+        .journey .story .timeline-marker {display:none}
+        .journey .story .timeline-content {min-width:0}
+        .journey .story .timeline-content h2 {font-size:clamp(2rem,3.8vw,3.4rem);line-height:1.05;margin:.35rem 0 .65rem}
+        .journey .story .timeline-description {font-size:1.05rem;line-height:1.65;max-width:68ch;text-align:justify}
+        .journey .story .timeline-description + p {margin-top:1rem;text-align:justify}
+        .journey .story .timeline-links {margin-top:1rem}
+        .journey .story .timeline-links a {color:var(--ink)}
+        .journey .story .timeline-image {margin:0;align-self:center}
+        .journey .story .timeline-image img {width:100%;height:auto;max-height:55vh;object-fit:contain}
+        @media(max-width:1120px){.journey .rail{--columns:4}}
+        @media(max-width:890px){.journey .rail{--columns:3}}
+        @media(max-width:740px){
+            .journey .story-body article.with-photo {grid-template-columns:1fr;gap:1.25rem}
+            .journey .story .timeline-image img {max-height:42vh}
+        }
+        @media(max-width:640px){
+            .journey .rail{--columns:2}
+            .journey .journey-bar h2{font-size:clamp(2.2rem,9vw,3.5rem)}
+            .journey .stop-date {font-size:.75rem;letter-spacing:.05em}
+            .journey .rail-arrows{gap:.3rem}
+        }
+        @media(max-width:350px){.journey .rail{--columns:1}}
+
+        /* Timeline Instructions */
+        .journey-instructions {
+            font-family: var(--body-font);
+            font-size: 1.05rem;
+            color: var(--gray);
+            margin-top: -0.75rem;
+            margin-bottom: 2rem;
+        }
+    </style>
 </head>
 
 <body>
@@ -95,7 +194,7 @@
                     <div class="timeline-marker"></div>
 
                     <div class="timeline-content">
-                        <p class="timeline-date">Summer 2022</p>
+                        <p class="timeline-date">2022 - 2023</p>
                         <h2>Stony Brook University</h2>
                         <p class="timeline-location">Laser Teaching Center · Stony Brook, NY</p>
                         <p class="timeline-description">
@@ -133,7 +232,7 @@
                     <div class="timeline-marker"></div>
 
                     <div class="timeline-content">
-                        <p class="timeline-date">Spring 2024</p>
+                        <p class="timeline-date">May 2024</p>
                         <h2>Plus3 Global Experience</h2>
                         <p class="timeline-location">South Korea</p>
                         <p class="timeline-description">
@@ -150,7 +249,7 @@
                     </div>
 
                     <div class="timeline-image">
-                        <div class="image-placeholder"></div>
+                        <img src ="images/korea.jpg" alt="Eaton Korea Tour">
                     </div>
 
                     <div class="timeline-links">
@@ -168,10 +267,19 @@
                     <div class="timeline-marker"></div>
 
                     <div class="timeline-content">
-                        <p class="timeline-date">Summer 2024</p>
+                        <p class="timeline-date">July 2024</p>
                         <h2>Department of Veterans Affairs</h2>
                         <p class="timeline-location">Northport, NY</p>
-                        <p class="timeline-description">Description coming soon.</p>
+                        <p class="timeline-description">
+                           As a Special Projects Volunteer at the Department of Veterans Affairs, I supported
+                            engineering‑focused contracting efforts that directly shaped upcoming hospital 
+                            construction. I drafted Requests for Information for Contracting Officers, 
+                            helping bridge conversations between electrical engineering CORs and potential 
+                            contractors during pre‑bid meetings and site visits. After bids were awarded, 
+                            I reviewed contract specifications and composed engineering alerts to ensure hospital
+                             staff and patients were prepared for construction activity, minimizing disruptions and 
+                             keeping critical operations running smoothly.
+                        </p>
                     </div>
 
                     <div class="timeline-image">
@@ -184,15 +292,52 @@
                     <div class="timeline-marker"></div>
 
                     <div class="timeline-content">
-                        <p class="timeline-date">Summer 2025</p>
+                        <p class="timeline-date">May 2025</p>
                         <h2>Engineers Without Borders</h2>
                         <p class="timeline-location">Carijana, Bolivia</p>
-                        <p class="timeline-description">Description coming soon.</p>
+                        <p class="timeline-description">
+                            In May 2025, I traveled to Carijana, Bolivia, as one of four
+                            students representing the University of Pittsburgh's Engineers
+                            Without Borders chapter. The trip marked the conclusion of a
+                            seven-year sanitation project involving the design and construction
+                            of 55 latrines in collaboration with community leaders and
+                            Engineers in Action.
+                        </p>
+
+                        <p class="timeline-description">
+                            Serving as the team's Health and Safety Officer, I conducted
+                            water contaminant testing and facilitated communication between
+                            our team and community members through Spanish translation,
+                            including during focus groups centered around feminine health.
+                            Our team monitored the condition of all 55 latrines, surveyed
+                            residents, and evaluated the project's effectiveness in
+                            addressing community needs.
+                        </p>
+
+                        <p class="timeline-description">
+                            Having previously led an $8,000 fundraising campaign supporting
+                            our chapter's international projects, traveling to Bolivia gave
+                            me the opportunity to see firsthand what years of fundraising,
+                            engineering, and community collaboration could accomplish.
+                            The experience reinforced the importance of understanding the
+                            people and communities that engineering solutions are intended
+                            to serve.
+                        </p>
                     </div>
 
                     <div class="timeline-image">
-                        <div class="image-placeholder"></div>
+                        <img src ="images/bolivia.jpg" alt="Engineers Without Borders Trip to Bolivia">
+                        <img src="images/boliviaSchool.jpg" alt="School in Carijana, Bolivia">
                     </div>
+
+                    <div class="timeline-links">
+
+                    <a href="https://www.pittewb.org/our-projects/past-projects/carijana-bolivia"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                        Learn About the Bolivia Project ↗
+                    </a>
+                </div>
                 </article>
 
                 <!-- Kurt J. Lesker Company -->
@@ -200,14 +345,23 @@
                     <div class="timeline-marker"></div>
 
                     <div class="timeline-content">
-                        <p class="timeline-date">Summer 2025</p>
+                        <p class="timeline-date">May 2025 - Dec 2025</p>
                         <h2>Kurt J. Lesker Company</h2>
                         <p class="timeline-location">Jefferson Hills, PA</p>
-                        <p class="timeline-description">Description coming soon.</p>
+                        <p class="timeline-description">
+                            In 2025, I had the pleasure of serving as an Electrical Engineering intern in the Process Equipment Division at the Kurt J. Lesker Company. 
+                            Over the course of a few months, I had the opportunity to design the electrical assembly of a PVD NANO36 using SolidEdge. 
+                            While developing this R&D sputtering tool, I collaborated closely with sales, material control, and assembly technicians to meet the customer’s specific needs.</p>
+                        <p class="timeline-description">
+                            Simultaneously, I discovered my love for PCB development after completing several projects in Altium Designer. 
+                            By designing modular “briks” compatible with various systems, and composing Altium training documentation to help the team transition away from outdated
+                            design tools at that time, I helped streamline engineering and assembly workflows. Following my internship, I was offered a part-time position as a PCB Designer, 
+                            which I accepted and continued to work on throughout the fall semester of 2025.
+                        </p>
                     </div>
 
                     <div class="timeline-image">
-                        <div class="image-placeholder"></div>
+                        <img src ="images/lesker.jpg" alt="Kurt J. Lesker Company Image">
                     </div>
                 </article>
 
@@ -216,15 +370,52 @@
                     <div class="timeline-marker"></div>
 
                     <div class="timeline-content">
-                        <p class="timeline-date">Spring 2026</p>
+                        <p class="timeline-date">Jan 2026 - May 2026</p>
                         <h2>Study Abroad at ENSEA</h2>
                         <p class="timeline-location">Cergy-Pontoise, France</p>
-                        <p class="timeline-description">Description coming soon.</p>
+                        <p class="timeline-description">
+                        During the spring of 2026, I spent a semester studying at
+                        the École Nationale Supérieure de l'Électronique et de ses
+                        Applications (ENSEA) in Cergy-Pontoise, France. One of the
+                        most rewarding aspects of studying abroad was the opportunity
+                        to incorporate my immersion in French culture directly into
+                        my engineering coursework.
+                    </p>
+
+                    <p class="timeline-description">
+                        Through a visit to a local French preschool with my Human-Centered Design class, I observed how
+                        children interacted with classroom activities and spoke with
+                        their teachers to better understand their educational needs.
+                        These conversations informed the development of
+                        <em>Salade de Fruits</em>, an interactive game designed to
+                        introduce children to basic arithmetic. Using an Arduino Uno,
+                        push buttons, LEDs, and an LCD, children were challenged to
+                        assemble a fruit salad containing a randomly generated number
+                        of fruits, receiving visual feedback throughout the process.
+                    </p>
+
+                    <p class="timeline-description">
+                        Designing for children within an unfamiliar educational
+                        environment challenged me to reconsider my own assumptions
+                        about how a product should function. The experience reinforced
+                        the importance of understanding the cultural context,
+                        capabilities, and needs of the intended users when developing
+                        a technically sound and meaningful engineering solution.
+                    </p>
                     </div>
 
                     <div class="timeline-image">
-                        <div class="image-placeholder"></div>
+                        <img src ="images/salade.jpg" alt="Salade de Fruits Image">
                     </div>
+
+                    <div class="timeline-links">
+
+                    <a href="https://youtube.com/shorts/hl4Wu8DZA8Q?feature=share"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                        View Salade de Fruits Demo ↗
+                    </a>
+                </div>
                 </article>
 
                 <!-- International Hackathon · 2nd Place -->
@@ -232,15 +423,35 @@
                     <div class="timeline-marker"></div>
 
                     <div class="timeline-content">
-                        <p class="timeline-date">Spring 2026</p>
-                        <h2>International Hackathon · 2nd Place</h2>
+                        <p class="timeline-date">March 2026</p>
+                        <h2>Intl. Hackathon · 2nd Place</h2>
                         <p class="timeline-location">Cergy-Pontoise, France</p>
-                        <p class="timeline-description">Description coming soon.</p>
+                        <p class="timeline-description">
+                        While studying in France, in just 24 hours, my international team of five earned second
+                        place at ENSEA's Hackathon for developing <em>Pause or Pour</em>,
+                        an interactive device designed to encourage responsible drinking
+                        through gamified decision-making.
+                    </p>
+
+                    <p class="timeline-description">
+                        Using an Arduino Uno and C++, we developed three cognitive
+                        challenges testing memory, reaction time, and focus. Performance
+                        determined whether a servo-controlled drink valve would open,
+                        with real-time feedback displayed on an LCD.
+                    </p>
+
+                    <p class="timeline-description">
+                        Working under a tight deadline challenged me to quickly integrate
+                        hardware and software, troubleshoot unexpected issues, and
+                        communicate effectively across cultural and linguistic differences.
+                    </p>
                     </div>
 
                     <div class="timeline-image">
-                        <div class="image-placeholder"></div>
+                        <img src ="images/hackathon.jpg" alt="Hackathon Presentation">
                     </div>
+
+
                 </article>
 
                 <!-- Lighthouse Electric -->
@@ -248,14 +459,38 @@
                     <div class="timeline-marker"></div>
 
                     <div class="timeline-content">
-                        <p class="timeline-date">Summer 2026</p>
+                        <p class="timeline-date">May 2026 - Aug 2026</p>
                         <h2>Lighthouse Electric</h2>
                         <p class="timeline-location">Canonsburg, PA</p>
-                        <p class="timeline-description">Description coming soon.</p>
+                        <p class="timeline-description">
+                        During my internship at Lighthouse Electric, I had the opportunity
+                        to explore electrical engineering on a much larger scale, working
+                        on three-phase AC power distribution systems for commercial
+                        and mission-critical facilities. Using AutoCAD and Revit, I
+                        developed equipment layouts, circuiting plans, and panel schedules
+                        while considering load balancing and redundancy requirements.
+                    </p>
+
+                    <p class="timeline-description">
+                        One aspect of power distribution design that particularly
+                        interested me was the interdependence of engineering decisions.
+                        Something as seemingly straightforward as selecting between
+                        copper and aluminum conductors required consideration of
+                        voltage drop, conductor sizing, mechanical strain, installation
+                        requirements, and project costs.
+                    </p>
+
+                    <p class="timeline-description">
+                        Through on-site surveys, client consultations, and electrical
+                        design work, I gained a greater appreciation for the relationship
+                        between engineering calculations and their practical implementation.
+                        This experience further solidified my interest in power systems
+                        and the design of reliable electrical infrastructure.
+                    </p>
                     </div>
 
                     <div class="timeline-image">
-                        <div class="image-placeholder"></div>
+                        <img src ="images/lighthouse.jpg" alt="Lighthouse Electric Image">
                     </div>
                 </article>
 
@@ -264,10 +499,31 @@
                     <div class="timeline-marker"></div>
 
                     <div class="timeline-content">
-                        <p class="timeline-date">Spring 2027</p>
+                        <p class="timeline-date">May 2027</p>
                         <h2>Expected Graduation</h2>
                         <p class="timeline-location">University of Pittsburgh</p>
-                        <p class="timeline-description">Description coming soon.</p>
+                        <p class="timeline-description">
+                        In the spring of 2027, I expect to graduate from the University
+                        of Pittsburgh with a Bachelor of Science in Electrical Engineering,
+                        a minor in Computer Engineering, and a concentration in Electric Power.
+                    
+                    </p>
+
+                    <p class="timeline-description">
+                        From designing printed circuit boards to exploring power
+                        distribution systems, my undergraduate experiences have given
+                        me the opportunity to approach engineering challenges at
+                        vastly different scales. Along the way, I've developed a
+                        particular appreciation for the interconnected nature of
+                        engineering and the people behind it.
+                    </p>
+
+                    <p class="timeline-description">
+                        As I prepare to begin my professional career, I'm excited to
+                        continue learning, take on increasingly complex challenges,
+                        and contribute to engineering projects that have a tangible
+                        impact on the communities they serve.
+                    </p>
                     </div>
 
                     <div class="timeline-image">
@@ -301,5 +557,119 @@
             </div>
         </div>
     </footer>
+    <script>
+    (() => {
+        const section = document.querySelector('.journey');
+        const source = section.querySelector('.timeline');
+        const entries = [...source.querySelectorAll('.timeline-item')];
+        if (!entries.length || !window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
+
+        const ui = document.createElement('div');
+        ui.innerHTML = `
+            <div class="journey-bar">
+                <div class="rail-arrows">
+                    <button class="round" aria-label="Earlier milestones">←</button>
+                    <button class="round" aria-label="Later milestones">→</button>
+                </div>
+            </div>
+            <p class="journey-instructions">
+                Select a milestone to learn more about my experience.
+            </p>
+            <div class="rail" role="group" aria-label="Journey milestones"></div>
+            <dialog class="story" aria-labelledby="story-title">
+                <div class="story-top">
+                    <span class="story-count"></span>
+                    <button class="round" aria-label="Close milestone" autofocus>×</button>
+                </div>
+                <div class="story-body" aria-live="polite" tabindex="0"></div>
+                <div class="story-nav">
+                    <button>← Previous</button>
+                    <button>Next →</button>
+                </div>
+            </dialog>`;
+        const rail = ui.querySelector('.rail');
+        const [back, forward] = ui.querySelectorAll('.rail-arrows button');
+        const modal = ui.querySelector('dialog');
+        const body = modal.querySelector('.story-body');
+        const [previous, next] = modal.querySelectorAll('.story-nav button');
+        const close = modal.querySelector('.round');
+        const last = entries.length - 1;
+        let index = 0;
+        const stops = entries.map((entry, i) => {
+            const button = document.createElement('button');
+            button.className = 'stop';
+            button.setAttribute('aria-haspopup','dialog');
+            for (const [name, selector] of [['date','.timeline-date'],['name','h2'],['place','.timeline-location']]) {
+                const label = document.createElement('span');
+                label.className = 'stop-' + name;
+                label.textContent = entry.querySelector(selector).textContent.trim();
+                button.append(label);
+            }
+            button.onclick = () => show(i);
+            rail.append(button);
+            return button;
+        });
+        function show(i) {
+            if (i < 0 || i > last) return;
+            index = i;
+            const article = entries[i].cloneNode(true);
+            article.classList.remove('timeline-item');
+            article.querySelector('h2').id = 'story-title';
+            const links = article.querySelector('.timeline-links');
+            if (links) article.querySelector('.timeline-content').append(links);
+            const photo = article.querySelector('.timeline-image');
+            const img = photo?.querySelector('img');
+            if (img) {
+                article.classList.add('with-photo');
+                img.onerror = () => { photo.remove(); article.classList.remove('with-photo'); };
+            } else photo?.remove();
+            stops.forEach(stop => stop.removeAttribute('aria-current'));
+            stops[i].setAttribute('aria-current','step');
+            body.replaceChildren(article);
+            modal.querySelector('.story-count').textContent = 'My Journey  /  ' + (i + 1) + ' of ' + entries.length;
+            previous.disabled = i === 0;
+            next.disabled = i === last;
+            if (!modal.open) modal.showModal();
+            else if (document.activeElement === document.body || document.activeElement.disabled) close.focus();
+            body.scrollTop = 0;
+        }
+        close.onclick = () => modal.close();
+        previous.onclick = () => show(index - 1);
+        next.onclick = () => show(index + 1);
+        modal.onclick = event => {
+            const r = modal.getBoundingClientRect();
+            if (event.target === modal && (event.clientX < r.left || event.clientX > r.right ||
+                event.clientY < r.top || event.clientY > r.bottom)) modal.close();
+        };
+        modal.onkeydown = event => {
+            if (event.key === 'ArrowRight') show(index + 1);
+            if (event.key === 'ArrowLeft') show(index - 1);
+        };
+        modal.onclose = () => {
+            stops[index].focus({preventScroll:true});
+            stops[index].scrollIntoView({block:'nearest',inline:'nearest'});
+        };
+        function update() {
+            const end = rail.scrollWidth - rail.clientWidth;
+            back.disabled = rail.scrollLeft <= 1;
+            forward.disabled = rail.scrollLeft >= end - 1;
+            ui.querySelector('.rail-arrows').hidden = end <= 1;
+        }
+        function move(direction) {
+            const width = stops[0].getBoundingClientRect().width;
+            const count = Math.max(1, Math.round(rail.clientWidth / width) - 1);
+            rail.scrollBy({left:direction * count * width,
+                behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+        }
+        back.onclick = () => move(-1);
+        forward.onclick = () => move(1);
+        rail.onscroll = update;
+        window.addEventListener('resize',update);
+        ui.querySelector('.journey-bar').prepend(section.querySelector('h2'));
+        source.hidden = true;
+        source.before(ui);
+        update();
+    })();
+    </script>
 </body>
 </html>
