@@ -133,7 +133,16 @@
         .sip figure a {display:block}
         .sip .bench-row figure {width:min(100%,23rem);justify-self:center}
         .sip .threshold {display:grid;grid-template-columns:repeat(2,1fr);background:#f2e8e5;margin-top:2.5rem;padding:clamp(1.3rem,3vw,3rem);gap:2rem}
-        .sip .threshold strong {font:500 clamp(2.35rem,4vw,4.5rem)/1.15 var(--serif);display:block;color:var(--wine)}
+        .sip .threshold strong {
+            display: block;
+            color: var(--wine);
+            font-family: var(--body-font);
+            font-size: clamp(2rem, 3vw, 3.25rem);
+            font-weight: 500;
+            line-height: 1.2;
+            font-variant-numeric: lining-nums;
+            margin-bottom: 0.5rem;
+        }
         .sip .threshold div+div {border-left:var(--rule);padding-left:2rem}
         .sip .gallery {margin-top:2.5rem;align-items:end}
         .sip .gallery img {height:clamp(14rem,24vw,21rem)}
@@ -158,98 +167,423 @@
     <main class="container sip">
         <a href="index.html#projects" class="return">← All Projects</a>
 
+<!-- Project Introduction -->
 <section class="intro">
+
     <div>
         <h1>SipLock<span class="accent">.</span></h1>
+
         <p class="eyebrow">Biometric Drink Protection</p>
-        <p class="lead">The objective of this project was to develop a personalized drink protection device that would mitigate the risk of drink spiking through the implementation of biometric authentication.</p>
-        <p>Throughout the six-week development period, the initial concept of SipLock evolved into an embedded system incorporating fingerprint recognition, wireless communication, a locally hosted webpage, electromechanical components, and a custom 3D-printed enclosure.</p>
-        <div class="links"><a href="https://youtu.be/pvUKU4fFkVw" target="_blank" rel="noopener">Prototype demonstration ↗</a></div>
-    </div>
-    <figure><a href="images/siplock/photo.jpeg" target="_blank" rel="noopener"><img src="images/siplock/photo.jpeg" alt="Black SipLock cup with a pink lid and front fingerprint sensor"></a><figcaption>Assembled Prototype</figcaption></figure>
-</section>Final 
-        <dl class="facts" aria-label="Project details">
-            <div>
-                <dt>Timeline</dt>
-                <dd>Fall 2026</dd>
-            </div>
-            <div>
-                <dt>Project Type</dt>
-                <dd>Embedded Systems & Software Development</dd>
-            </div>
-            <div>
-                <dt>Hardware</dt>
-                <dd>XIAO ESP32-C3, Capacitive Fingerprint Sensor, Micro Servos, LED</dd>
-            </div>
-            <div>
-                <dt>Software &amp; Design Tools</dt>
-                <dd>C++, JavaScript, HTML, CSS, Arduino IDE, Fusion 360</dd>
-            </div>
-        </dl>
 
+        <p class="lead">
+            SipLock is a fingerprint-authenticated drink protection
+            prototype designed to mitigate the risk of drink spiking
+            through independent access control of a drinking shutter
+            and removable lid.
+        </p>
 
-<section class="chapter">
-    <div class="pair bench-row">
-        <div>
-            <div class="kicker">01 &nbsp; / &nbsp; Prototyping</div><h2>Preliminary Verification<span class="accent">.</span></h2>
-            <p>Preliminary verification of the SipLock design consisted of a software simulation of the enrollment sequence, breadboard prototyping, and dimensional verification of the enclosure prior to manufacturing.</p>
-            <p>The sensor generated a temporary template from each scan, merged the three templates into one enrollment template, and saved the result to a numbered slot in the sensor’s flash memory. Verification was then tested by capturing a new scan and comparing the resulting temporary template with the template stored in the enrolled slot. 
-                Live prompting was observed on the enrollment webpage, and the serial monitor indicated successful enrollment and verification of the fingerprint.
-            </p>
-            <p>For the breadboard prototype, an enrolled fingerprint was used to test the actuation of a single servo motor prior to introducting additional functionality.</p>
-        </div>
-        <figure><a href="images/siplock/bench.jpeg" target="_blank" rel="noopener"><img src="images/siplock/bench.jpeg" alt="Breadboard with ESP32-C3, fingerprint sensor and servo"></a><figcaption>Breadboard Prototype</figcaption></figure>
+        <p>
+            Developed over a six-week period, the final prototype
+            integrates biometric authentication, wireless communication,
+            embedded software, and electromechanical components within
+            a custom 3D-printed enclosure.
+        </p>
     </div>
+
+    <figure>
+        <a href="images/siplock/photo.jpeg"
+           target="_blank" rel="noopener">
+            <img src="images/siplock/photo.jpeg"
+                 alt="Assembled SipLock prototype">
+        </a>
+        <figcaption>Assembled Prototype</figcaption>
+    </figure>
+
 </section>
-<section class="chapter">
-    <div class="pair flip">
-        <div>
-            <div class="kicker">02 &nbsp; / &nbsp; Web interface</div><h2>User Profiles<span class="accent">.</span></h2>
-            <p>In addition to enrolling a fingerprint, a username is now entered and associated with the corresponding fingerprint storage slot. This allows enrolled individuals to be distinguished by name without requiring knowledge of the slot number assigned during enrollment.</p>
-            <p>Furthermore, the ability to designate a single profile as active was introduced so that multiple fingerprints could remain enrolled while restricting operation of the SipLock to a single individual at any given time.</p>
-        </div>
-        <figure><a href="images/siplock/web.png" target="_blank" rel="noopener"><img src="images/siplock/web.png" alt="SipLock webpage with Profiles and Reset controls and drink and refill instructions"></a><figcaption>Fig. 6 · SipLock welcome screen</figcaption></figure>
+
+<!-- Project Details -->
+<dl class="facts" aria-label="Project details">
+
+    <div>
+        <dt>Timeline</dt>
+        <dd>Fall 2026</dd>
     </div>
-</section>
+
+    <div>
+        <dt>Project Type</dt>
+        <dd>Embedded Systems &amp; Software Development</dd>
+    </div>
+
+    <div>
+        <dt>Hardware</dt>
+        <dd>XIAO ESP32-C3, Capacitive Fingerprint Sensor,
+            Micro Servos, LED</dd>
+    </div>
+
+    <div>
+        <dt>Software &amp; Design Tools</dt>
+        <dd>C++, JavaScript, HTML, CSS, Arduino IDE, Fusion 360</dd>
+    </div>
+
+</dl>
+
+<!-- 01 SOFTWARE -->
 <section class="chapter">
+
+    <div class="kicker">01 &nbsp; / &nbsp; Software</div>
+
+    <h2>Embedded Web Interface<span class="accent">.</span></h2>
+
     <div class="pair">
+
         <div>
-            <div class="kicker">03 &nbsp; / &nbsp; Firmware</div><h2>Two-Touch Authentication<span class="accent">.</span></h2>
-            <p>Under normal finger detection conditions, the IRQ signal transitions HIGH upon placement of a finger on the capacitive sensing surface and LOW upon removal. Fingerprint verification caused the IRQ signal to drop prematurely, resulting in inaccurate touch duration measurements.</p>
-            <p>To address this limitation, request identification and fingerprint verification were separated into a two-touch sequence. Following successful verification, the previously recorded touch duration is used to determine which servo to actuate.</p>
-            <div class="links"><a href="https://youtube.com/shorts/cGQ5MD8BgB0" target="_blank" rel="noopener">Two-touch demonstration ↗</a></div>
+            <p>
+                A locally hosted webpage was developed using HTML,
+                CSS, and JavaScript to facilitate fingerprint
+                enrollment, user management, and system reset.
+                The ESP32-C3 operates as a wireless access point,
+                allowing connection to the webpage independently
+                of an existing Wi-Fi network.
+            </p>
+
+            <p>
+                Communication between the webpage and microcontroller
+                was implemented through HTTP requests using the
+                JavaScript fetch() function. During enrollment,
+                the current enrollment status is requested at
+                approximately 250 ms intervals, allowing instructions
+                to update as each fingerprint scan is completed.
+            </p>
+
         </div>
-        <figure><a href="images/siplock/diagram.png" target="_blank" rel="noopener"><img src="images/siplock/diagram.png" alt="Fingerprint sensor connected to the ESP32-C3 with outputs to two servos and an indicator LED"></a><figcaption>Fig. 8 · Hardware block diagram</figcaption></figure>
+
+        <figure>
+            <a href="images/siplock/SipLockWelcomeScreen.jpeg"
+               target="_blank" rel="noopener">
+                <img src="images/siplock/SipLockWelcomeScreen.jpeg"
+                     alt="SipLock welcome screen">
+            </a>
+
+            <figcaption>
+                SipLock Web Interface · Welcome Screen
+            </figcaption>
+        </figure>
+
     </div>
-    <div class="threshold">
-        <div><strong>&lt; 3 seconds</strong>Drink access · Shutter</div>
-        <div><strong>≥ 3 seconds</strong>Refill access · Lid lock</div>
+
+    <div class="pair top">
+
+        <div>
+            <h3>Profile Management</h3>
+
+            <p>
+                Each enrolled fingerprint is associated with a
+                username and corresponding storage slot within
+                the fingerprint sensor. Multiple fingerprints
+                can remain enrolled while operation is restricted
+                to a single active profile at any given time.
+            </p>
+        </div>
+
+        <div>
+            <h3>Persistent Storage</h3>
+
+            <p>
+                Usernames and corresponding fingerprint storage
+                slots are organized into a JSON array. Both the
+                array and selected active profile are retained
+                in nonvolatile memory, preserving user information
+                following a loss of power.
+            </p>
+        </div>
+
     </div>
+
 </section>
+
+<!-- 02 FIRMWARE -->
 <section class="chapter">
-    <div class="kicker">04 &nbsp; / &nbsp; Enclosure</div><h2>Lid Locking Mechanism<span class="accent">.</span></h2>
+
+    <div class="kicker">02 &nbsp; / &nbsp; Firmware</div>
+
+    <h2>Fingerprint Authentication<span class="accent">.</span></h2>
+
     <div class="pair top">
-        <p>The rotational motion of the servo arm was utilized to translate a locking pin into and out of a corresponding opening in the lid. Upon engagement of the locking pin, an upward force applied to the lid would be resisted by the pin and the surrounding enclosure material.</p>
-        <p>Given that the direction of the applied force was perpendicular to the direction of travel of the locking pin, the mechanical load associated with an attempt to remove the lid could be transferred to the supporting structure of the enclosure, minimizing the torque required of the servo motor to maintain the locked position.</p>
+
+        <div>
+
+            <h3>Interrupt Monitoring</h3>
+
+            <p>
+                A single capacitive fingerprint sensor was utilized
+                to distinguish between drinking and refill requests,
+                in addition to authenticating the active user.
+            </p>
+
+            <p>
+                Under normal operating conditions, the interrupt
+                request (IRQ) signal transitions HIGH upon finger
+                placement and LOW upon removal. Recording the time
+                between these transitions allows the duration of
+                finger placement to be determined.
+            </p>
+
+            <p>
+                During implementation, fingerprint verification
+                caused the IRQ signal to transition LOW despite
+                continued finger contact, prematurely terminating
+                the timing sequence.
+            </p>
+
+        </div>
+
+        <div>
+
+            <h3>Two-Touch Authentication</h3>
+
+            <p>
+                To ensure reliable differentiation between access
+                requests, touch duration measurement and fingerprint
+                verification were separated into a two-touch sequence.
+            </p>
+
+            <p>
+                Initial finger placement determines the requested
+                operation. Subsequent finger placement initiates
+                fingerprint verification against the active
+                profile's stored template.
+            </p>
+
+            <p>
+                Following successful authentication, the previously
+                recorded touch duration determines which servo to
+                actuate. Unsuccessful verification triggers the
+                indicator LED while maintaining both servo positions.
+            </p>
+
+            <div class="links">
+                <a href="https://youtube.com/shorts/cGQ5MD8BgB0"
+                   target="_blank" rel="noopener">
+                    View Two-Touch Demo ↗
+                </a>
+            </div>
+
+        </div>
+
     </div>
-    <div class="pair gallery">
-        <figure><a href="images/siplock/layout.png" target="_blank" rel="noopener"><img src="images/siplock/layout.png" alt="Top view of servos on opposite sides of the liquid reservoir"></a><figcaption>Fig. 11 · Servo motor placement</figcaption></figure>
-        <figure><a href="images/siplock/pin.png" target="_blank" rel="noopener"><img src="images/siplock/pin.png" alt="Section view showing the horizontal locking pin engaging the lid"></a><figcaption>Fig. 13 · Lid lock cross-section</figcaption></figure>
+
+    <!-- Touch Duration Comparison -->
+    <div class="threshold">
+
+        <div>
+            <strong>&lt; 3 seconds</strong>
+            Drink Access · Shutter Operation
+        </div>
+
+        <div>
+            <strong>≥ 3 seconds</strong>
+            Refill Access · Lid Lock Operation
+        </div>
+
     </div>
+
 </section>
-<section class="chapter results">
-    <div class="kicker">05 &nbsp; / &nbsp; Final prototype</div><h2>Testing &amp; Results<span class="accent">.</span></h2>
-    <div class="pair top">
-        <div><h3>Electronic Access Control</h3><p>Fingerprint enrollment, user selection, fingerprint verification, and independent operation of the two servo motors were successfully demonstrated. Servo actuation was permitted exclusively for the active user. Upon an unsuccessful verification attempt, the indicator LED blinked following the second touch, and the serial monitor indicated a fingerprint mismatch.</p></div>
-        <div><h3>Mechanical Integration</h3><p>the hot glue used during assembly failed to sufficiently adhere to the servo arms, preventing the rotational motion of the motors from being transferred to the intended mechanisms.</p></div>
+
+<!-- 03 HARDWARE -->
+<section class="chapter">
+
+    <div class="kicker">03 &nbsp; / &nbsp; Hardware</div>
+
+    <h2>Electrical Integration<span class="accent">.</span></h2>
+
+    <div class="pair">
+
+        <div>
+
+            <h3>System Architecture</h3>
+
+            <p>
+                The XIAO ESP32-C3 serves as the central controller
+                for wireless communication, biometric authentication,
+                and servo actuation.
+            </p>
+
+            <p>
+                UART communication between the fingerprint sensor
+                and microcontroller was established through digital
+                pins D6 and D7, while D1 was dedicated to monitoring
+                the fingerprint sensor's interrupt signal.
+            </p>
+
+            <p>
+                Independent pulse width modulation (PWM) signals
+                were supplied to the shutter and lid servos through
+                digital pins D2 and D3, respectively. An additional
+                indicator LED provided visual feedback throughout
+                the authentication sequence.
+            </p>
+
+        </div>
+
+        <figure>
+            <a href="images/siplock/diagram.png"
+               target="_blank" rel="noopener">
+                <img src="images/siplock/diagram.png"
+                     alt="SipLock hardware block diagram">
+            </a>
+
+            <figcaption>
+                Final Hardware Block Diagram
+            </figcaption>
+        </figure>
+
     </div>
+
+    <div class="pair flip">
+
+        <div>
+
+            <h3>Power Distribution</h3>
+
+            <p>
+                Given that the majority of signal connections
+                consisted of direct connections between peripheral
+                components and the ESP32-C3, the primary purpose
+                of a custom PCB would have been power distribution.
+            </p>
+
+            <p>
+                Considering the limited complexity of the remaining
+                electrical connections and the time associated with
+                PCB fabrication, two five-way WAGO connectors were
+                utilized to consolidate power and ground connections.
+                The final prototype was powered through the
+                microcontroller's USB-C port.
+            </p>
+
+        </div>
+
+        <figure class="bench">
+            <a href="images/siplock/bench.jpeg"
+               target="_blank" rel="noopener">
+                <img src="images/siplock/bench.jpeg"
+                     alt="Initial SipLock breadboard prototype">
+            </a>
+
+            <figcaption>
+                Preliminary Hardware Verification
+            </figcaption>
+        </figure>
+
+    </div>
+
+</section>
+
+<!-- 04 ENCLOSURE -->
+<section class="chapter">
+
+    <div class="kicker">04 &nbsp; / &nbsp; Enclosure</div>
+
+    <h2>Mechanical Design<span class="accent">.</span></h2>
+
+    <div class="pair gallery">
+
+        <div>
+
+            <figure>
+                <a href="images/siplock/layout.png"
+                   target="_blank" rel="noopener">
+                    <img src="images/siplock/layout.png"
+                         alt="Servo placement within enclosure">
+                </a>
+
+                <figcaption>
+                    Top View · Servo Motor Placement
+                </figcaption>
+            </figure>
+
+            <h3 class="detail">Component Integration</h3>
+
+            <p>
+                The enclosure was modeled in Autodesk Fusion and
+                fabricated through 3D printing. A removable internal
+                reservoir was incorporated to facilitate cleaning
+                and provide physical separation between the beverage
+                and electronic components.
+            </p>
+
+            <p>
+                Servo motors were positioned on opposing sides of
+                the reservoir, with dedicated wireways incorporated
+                into the enclosure walls to accommodate electrical
+                connections while minimizing interference with
+                moving components.
+            </p>
+
+        </div>
+
+        <div>
+
+            <figure>
+                <a href="images/siplock/pin.png"
+                   target="_blank" rel="noopener">
+                    <img src="images/siplock/pin.png"
+                         alt="Cross-section of locking mechanism">
+                </a>
+
+                <figcaption>
+                    Cross-Section · Lid Locking Mechanism
+                </figcaption>
+            </figure>
+
+            <h3 class="detail">Load Distribution</h3>
+
+            <p>
+                Given that both servo motors operated at 3.3 V,
+                published stall torque specifications at higher
+                operating voltages could not be assumed to accurately
+                represent the available torque.
+            </p>
+
+            <p>
+                A locking mechanism similar in operation to a
+                deadbolt was therefore developed. The rotational
+                motion of the servo arm translates a locking pin
+                into a corresponding opening in the lid. An upward
+                force applied to the lid would be resisted by the
+                pin and surrounding enclosure material, minimizing
+                the torque required to maintain the locked position.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div style="margin-top: 3rem;">
+
+        <h3>Final Assembly &amp; Verification</h3>
+
+        <p style="max-width: 75rem;">
+            Following integration within the printed enclosure,
+            fingerprint enrollment, wireless profile management,
+            authentication, and independent servo actuation were
+            successfully demonstrated. Although both servo motors
+            rotated as intended, insufficient adhesion between
+            the servo arms and mechanical linkages prevented
+            complete physical operation of the locking mechanisms.
+            Future iterations would incorporate mechanically
+            fastened connections and verification of locking
+            engagement under load.
+        </p>
+
+    </div>
+
 </section>
         <section class="resources">
             <h2 class="eyebrow">Project Resources</h2>
             <div class="links">
                 <!-- Place the report in the same documents folder as the résumé. -->
-                <a href="documents/Compton_Final_Report.pdf" target="_blank" rel="noopener">Full technical report ↗</a>
-                <a href="https://youtube.com/playlist?list=PLFdCeW1z3W48&amp;si=C9Uj05ljTZhI8HWN" target="_blank" rel="noopener">All demonstrations ↗</a>
+                <a href="documents/Compton_Final_Report.pdf" target="_blank" rel="noopener">Technical Report (PDF) ↓</a>
                 <a href="index.html#projects">← All Projects</a>
             </div>
         </section>
